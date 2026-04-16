@@ -26,11 +26,11 @@
         category: 'media',
         attributes: {
             audioUrl:        { type: 'string', default: '' },
-            buttonBgColor:   { type: 'string', default: '#909090' },
+            buttonBgColor:   { type: 'string', default: '#fcb900' },
             buttonColor:     { type: 'string', default: '#000000' },
-            waveformBgColor: { type: 'string', default: '#d0d0d0' },
+            waveformBgColor: { type: 'string', default: '#ffefb3' },
             waveColor:       { type: 'string', default: '#000000' },
-            progressColor:   { type: 'string', default: '#909090' },
+            progressColor:   { type: 'string', default: '#abb8c3' },
         },
         edit: function (props) {
             var attrs = props.attributes;
@@ -50,7 +50,7 @@
                 wsRef.current = WaveSurfer.create({
                     container:     waveformRef.current,
                     waveColor:     attrs.waveColor     || '#000000',
-                    progressColor: attrs.progressColor || '#909090',
+                    progressColor: attrs.progressColor || '#abb8c3',
                     barWidth:      1,
                     height:        34,
                     url:           attrs.audioUrl,
@@ -73,7 +73,7 @@
                 if (!wsRef.current) return;
                 wsRef.current.setOptions({
                     waveColor:     attrs.waveColor     || '#000000',
-                    progressColor: attrs.progressColor || '#909090',
+                    progressColor: attrs.progressColor || '#abb8c3',
                 });
             }, [attrs.waveColor, attrs.progressColor]);
 
@@ -89,33 +89,33 @@
                 el(
                     InspectorControls, null,
                     el(PanelColorSettings, {
-                        title: 'Colors',
+                        title: 'Player Color Options',
                         initialOpen: true,
                         colorSettings: [
                             {
-                                label: 'Button Background',
-                                value: attrs.buttonBgColor,
-                                onChange: function (value) { props.setAttributes({ buttonBgColor: value }); },
-                            },
-                            {
-                                label: 'Button Icon Color',
-                                value: attrs.buttonColor,
-                                onChange: function (value) { props.setAttributes({ buttonColor: value }); },
-                            },
-                            {
-                                label: 'Waveform Background',
+                                label: 'Player Background',
                                 value: attrs.waveformBgColor,
-                                onChange: function (value) { props.setAttributes({ waveformBgColor: value }); },
+                                onChange: function (value) { props.setAttributes({ waveformBgColor: value || '#ffefb3' }); },
                             },
                             {
-                                label: 'Waveform Color',
+                                label: 'Button',
+                                value: attrs.buttonBgColor,
+                                onChange: function (value) { props.setAttributes({ buttonBgColor: value || '#fcb900' }); },
+                            },
+                            {
+                                label: 'Button Play Symbol',
+                                value: attrs.buttonColor,
+                                onChange: function (value) { props.setAttributes({ buttonColor: value || '#000000' }); },
+                            },
+                            {
+                                label: 'Audio Waveform (Unplayed)',
                                 value: attrs.waveColor,
-                                onChange: function (value) { props.setAttributes({ waveColor: value }); },
+                                onChange: function (value) { props.setAttributes({ waveColor: value || '#000000' }); },
                             },
                             {
-                                label: 'Played Waveform Color',
+                                label: 'Audio Waveform (Played)',
                                 value: attrs.progressColor,
-                                onChange: function (value) { props.setAttributes({ progressColor: value }); },
+                                onChange: function (value) { props.setAttributes({ progressColor: value || '#abb8c3' }); },
                             },
                         ],
                     })

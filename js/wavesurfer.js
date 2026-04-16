@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const ws = WaveSurfer.create({
             container:     waveformEl,
             waveColor:     waveformEl.dataset.waveColor     || '#000000',
-            progressColor: waveformEl.dataset.progressColor || '#909090',
+            progressColor: waveformEl.dataset.progressColor || '#abb8c3',
             barWidth:      1,
             height:        34,
             url:           url,

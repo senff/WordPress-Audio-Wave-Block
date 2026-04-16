@@ -1,16 +1,27 @@
 <?php
-/**
- * Plugin Name: Audio Wave Block
- * Description: A Gutenberg block for audio playback with waveform visualization.
- * Version: 1.0.0
- * Requires at least: 6.0
- * Requires PHP: 7.4
- * License: GPL-2.0-or-later
- * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain: audio-wave-block
- */
+
+/*
+Plugin Name: Audio Wave Block
+Plugin URI: https://wordpress.org/plugins/audio-wave-block
+Description:  A block for the Block editor to use for audio playback with waveform visualization.
+Author: Senff
+Author URI: http://www.senff.com
+Version: 1.0
+Requires at least: 6.0
+Requires PHP: 7.4
+License: GPLv3
+License URI: https://www.gnu.org/licenses/gpl-3.0.html
+Text Domain: audio-wave-block
+*/
 
 if ( ! defined( 'ABSPATH' ) ) exit;
+
+/**
+ * This plugin includes WaveSurfer.js (v7.12.6) for audio waveform rendering.
+ * License: BSD 3-Clause
+ * Copyright © 2012–2024 katspaugh and contributors
+ * Source: https://github.com/katspaugh/wavesurfer.js
+ */
 
 class Audio_Wave_Block {
 
@@ -48,11 +59,11 @@ class Audio_Wave_Block {
             'style'         => 'audio-wave-block',
             'attributes'    => [
                 'audioUrl'        => [ 'type' => 'string', 'default' => '',        'sanitize_callback' => 'esc_url_raw'        ],
-                'buttonBgColor'   => [ 'type' => 'string', 'default' => '#909090', 'sanitize_callback' => 'sanitize_hex_color' ],
+                'buttonBgColor'   => [ 'type' => 'string', 'default' => '#fcb900', 'sanitize_callback' => 'sanitize_hex_color' ],
                 'buttonColor'     => [ 'type' => 'string', 'default' => '#000000', 'sanitize_callback' => 'sanitize_hex_color' ],
-                'waveformBgColor' => [ 'type' => 'string', 'default' => '#d0d0d0', 'sanitize_callback' => 'sanitize_hex_color' ],
+                'waveformBgColor' => [ 'type' => 'string', 'default' => '#ffefb3', 'sanitize_callback' => 'sanitize_hex_color' ],
                 'waveColor'       => [ 'type' => 'string', 'default' => '#000000', 'sanitize_callback' => 'sanitize_hex_color' ],
-                'progressColor'   => [ 'type' => 'string', 'default' => '#909090', 'sanitize_callback' => 'sanitize_hex_color' ],
+                'progressColor'   => [ 'type' => 'string', 'default' => '#abb8c3', 'sanitize_callback' => 'sanitize_hex_color' ],
             ],
         ] );
     }
